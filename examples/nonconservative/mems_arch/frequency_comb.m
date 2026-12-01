@@ -33,7 +33,7 @@ Damping_Data.stiffness_factor = 0;
 % ---
 freq_lim = [0.8,1.2];
 
-forcing_freq = 2.7056;
+forcing_freq = 2.7055e6;
 period_range = [1000,1500];
 samples_per_period = 50;
 %---
@@ -66,17 +66,17 @@ norm_freq = fourier_freq/forcing_freq;
 
 %---
 % FOM trajectory 
-% Sim_Opts.max_time_step = dt/2.5;
-% duration = period_range(2)*period;
-% FOM_Output.type = "disp_dof";
-% FOM_Output.dof = Dyn_Data_16.Additional_Output.control_dof;
-% FOM_Output.dof_pre_bc = Dyn_Data_16.Additional_Output.dof;
-% 
-% Force_Data_Fom.type = "shape";
-% Force_Data_Fom.shape = Rom_1.Model.mass*Rom_1.Model.reduced_eigenvectors;
-% Force_Data_Fom.amplitude = Force_Data.amplitude;
-% Force_Data_Fom.frequency = Force_Data.frequency;
-% 
+Sim_Opts.max_time_step = dt;
+duration = period_range(2)*period;
+FOM_Output.type = "all_dof";
+FOM_Output.dof = Dyn_Data_16.Additional_Output.control_dof;
+FOM_Output.dof_pre_bc = Dyn_Data_16.Additional_Output.dof;
+
+Force_Data_Fom.type = "shape";
+Force_Data_Fom.shape = Rom_1.Model.mass*Rom_1.Model.reduced_eigenvectors;
+Force_Data_Fom.amplitude = Force_Data.amplitude;
+Force_Data_Fom.frequency = Force_Data.frequency;
+
 % Initial_Condition.time = t_16(1);
 % Initial_Condition.disp = Rom_16.expand(Trajectory_16.r(:,1));
 % Initial_Condition.vel = Rom_16.expand_velocity(Trajectory_16.r(:,1),Trajectory_16.r_dot(:,1));

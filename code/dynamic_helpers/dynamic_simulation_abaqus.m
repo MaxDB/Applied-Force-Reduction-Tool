@@ -17,6 +17,10 @@ if isfield(FE_Force_Data,"fe_output")
         case "disp_dof"
             output_disp = 1;
             partial_output = 1;
+        case "all_dof"
+            output_disp = 1;
+            output_vel = 1;
+            partial_output = 1;
     end
 else
     output_vel = 0;
@@ -88,7 +92,7 @@ if ~isempty(FE_Force_Data)
 
     for iLine = 1:length(amp_template)
         if strfind(amp_template{iLine,1},'1, freq, t0, A0')
-            amp_template{iLine,1} = "1, " + frequency + ", " + string(initial_time + 1) + ", " + harmonic_coefficients(1);
+            amp_template{iLine,1} = "1, " + frequency + ", " + string(initial_time) + ", " + harmonic_coefficients(1);
             amp_template{iLine+1,1} = harmonic_coefficients(2) + ", " + harmonic_coefficients(3);
         end
     end
