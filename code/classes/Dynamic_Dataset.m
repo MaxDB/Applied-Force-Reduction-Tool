@@ -576,7 +576,7 @@ classdef Dynamic_Dataset
 
             validation_degree = [];
             load_validation_data = 0;
-            Validation_Opts = struct([]);
+            Validation_Options = struct([]);
 
             for arg_counter = 1:num_args/2
                 switch keyword_args{arg_counter}

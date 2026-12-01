@@ -37,7 +37,12 @@ end
 % Continuation setup
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 coll_args = [funcs, {t0',z0', {'epsilon'}, p0}];
-cont_args = { 1, {'epsilon'}, [0,1000]};
+if length(Continuation_Settings.parameter_range) == 2
+    cont_args = { 1, {'epsilon'}, Continuation_Settings.parameter_range};
+else
+    cont_args = { 1, {'epsilon'}, [0,1000]};
+end
+
 
 prob = coco_prob();
 prob = coco_set(prob, 'ode', 'autonomous', false);

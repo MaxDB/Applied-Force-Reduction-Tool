@@ -50,6 +50,9 @@ for arg_counter = 1:num_args/2
             error("Invalid keyword: " + keyword_args{arg_counter})
     end
 end
+if ~isempty(ax)
+    alt_x_axis = 0;
+end
 %-------------------------------------------------------------------------%
 if isstring(Dyn_Data)
     Dyn_Data = initalise_dynamic_data(Dyn_Data);

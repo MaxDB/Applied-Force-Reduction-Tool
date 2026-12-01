@@ -3,7 +3,7 @@ close all
 set_visualisation_level(1)
 set_logging_level(2)
 
-system_name = "exhaust_1567";
+system_name = "exhaust_17";
 Dyn_Data = initalise_dynamic_data(system_name);
 
 %-------------------------------------------------------------------------%

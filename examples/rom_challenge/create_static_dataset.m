@@ -8,7 +8,7 @@ set_visualisation_level(0)
 %--------- System Settings ---------%
 system_name = "exhaust";
 energy_limit = 1.5;
-initial_modes = [1];
+initial_modes = [1,7];
 %-----------------------------------%
 
 %--------- Calibration Settings ---------%
@@ -23,7 +23,7 @@ Static_Opts.max_parallel_jobs = 4; %be careful!
 
 %--------- Static Verification Settings ---------%
 Verification_Opts.maximum_iterations = 5;
-% Verification_Opts.num_added_points = 4;
+Verification_Opts.num_added_points = 4;
 % Verification_Opts.maximum_interpolation_error = [0.005,0.05,0,01,0.05];
 %----------------------------------------------%
 

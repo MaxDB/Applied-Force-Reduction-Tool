@@ -2,7 +2,7 @@ clear
 close all
 set_visualisation_level(1)
 
-system_name = "clamped_beam_123";
+system_name = "clamped_beam_131001";
 Dyn_Data = initalise_dynamic_data(system_name);
 
 %-------------------------------------------------------------------------%
@@ -26,7 +26,7 @@ Continuation_Opts.initial_discretisation_num = 20;
 Continuation_Opts.min_discretisation_num = 20;
 %-----------------------------------------%
 if size(Dyn_Data,1) == 0 && all(Dyn_Data.Dynamic_Model.Model.reduced_modes < 1000)
-% Dyn_Data = Dyn_Data.add_backbone(1,"opts",Continuation_Opts);
+Dyn_Data = Dyn_Data.add_backbone(1,"opts",Continuation_Opts);
 end
 %-------------------
 %-------------------
@@ -90,3 +90,8 @@ Continuation_Opts.min_inc = 5e-4;
 Dyn_Data = Dyn_Data.add_orbits(3,[236,249],"opts",Continuation_Opts);
 
 Dyn_Data = Dyn_Data.add_orbits(3,[95,105],"opts",Continuation_Opts);
+
+
+
+
+Dyn_Data = Dyn_Data.validate_solution(1,[2,3]);
